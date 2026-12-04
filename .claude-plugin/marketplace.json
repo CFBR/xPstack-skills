@@ -1,0 +1,16 @@
+{
+  "name": "xPstack-skills",
+  "owner": {
+    "name": "CFBR"
+  },
+  "metadata": {
+    "description": "pstack, the agent engineering workflows from cursor/plugins, reduced to a single plugin."
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": ".",
+      "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence."
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # pstack
 
+this is a fork of [cursor/plugins](https://github.com/cursor/plugins) that keeps only the pstack plugin, flattened to the repository root. upstream is unmodified pstack by Lauren Tan; everything below is her writing. the fork exists so pstack can be installed and read on its own, without the other plugins in that monorepo.
+
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
 there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. 
@@ -14,22 +16,27 @@ fork it. improve it. make it yours. PRs are welcome!
 
 ## install
 
-```bash
-/add-plugin pstack
-```
+this repo is a fork of [cursor/plugins](https://github.com/cursor/plugins) that keeps only pstack. the plugin is at the repo root, so it installs directly.
+
+clone it, then install from the clone.
 
 in claude code:
 
 ```bash
-/plugin marketplace add cursor/plugins
-/plugin install pstack@cursor-plugins
+git clone https://github.com/CFBR/xPstack-skills
+/plugin marketplace add CFBR/xPstack-skills
+/plugin install pstack@xPstack-skills
 ```
 
-claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `cursor-plugins`, and choose **enable auto-update**. to update once by hand, run `claude plugin update pstack@cursor-plugins`.
+claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `xPstack-skills`, and choose **enable auto-update**.
+
+in cursor, copy the plugin into the local plugin folder and reload:
+
+```bash
+git clone https://github.com/CFBR/xPstack-skills ~/.cursor/plugins/local/pstack
+```
 
 claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
-
-claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 
 ## get started
 
@@ -266,7 +273,7 @@ a few things `poteto-mode` references but doesn't bundle:
 - `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
 - `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `poteto-mode`, pr-status requests go to the [babysit playbook](./skills/poteto-mode/playbooks/babysit.md) instead.
 
-install `cursor-team-kit` alongside pstack if you want the full set.
+install `cursor-team-kit` from [cursor/plugins](https://github.com/cursor/plugins) alongside pstack if you want the full set.
 
 ## why are there no planning skills?
 
@@ -290,4 +297,4 @@ to set it up, point cursor at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.m
 
 ## license
 
-MIT
+MIT, copyright Lauren Tan. see [LICENSE](./LICENSE). this fork adds no code and keeps the original license.
