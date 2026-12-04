@@ -18,12 +18,9 @@ fork it. improve it. make it yours. PRs are welcome!
 
 this repo is a fork of [cursor/plugins](https://github.com/cursor/plugins) that keeps only pstack. the plugin is at the repo root, so it installs directly.
 
-clone it, then install from the clone.
-
-in claude code:
+in claude code, add this repo as a marketplace and install pstack from it:
 
 ```bash
-git clone https://github.com/CFBR/xPstack-skills
 /plugin marketplace add CFBR/xPstack-skills
 /plugin install pstack@xPstack-skills
 ```
